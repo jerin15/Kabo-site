@@ -105,7 +105,11 @@ legend span{font-family:var(--sans);font-size:11px;letter-spacing:.24em;color:va
 <script>
 (function(){
   var q = new URLSearchParams(location.search);
-  ['destination','when','travellers'].forEach(function(k){ var v = q.get(k), el = document.querySelector('[name="'+k+'"]'); if (v && el) el.value = v; });
+  ['destination','when','travellers','message'].forEach(function(k){ var v = q.get(k), el = document.querySelector('[name="'+k+'"]'); if (v && el) el.value = v; });
+  var moods = {'Slow and romantic':'Honeymoon','Family':'Family','Adventure':'Adventure or trekking'};
+  var m = q.get('mood'), ty = document.querySelector('[name="type"]'); if (m && moods[m] && ty) ty.value = moods[m];
+  var n = q.get('nights'), w = document.querySelector('[name="when"]'); if (n && w) w.value = (w.value ? w.value + ', ' : '') + n + ' nights';
+  if (q.get('message')) { var f0 = document.getElementById('plan'); setTimeout(function(){ f0.scrollIntoView({behavior:'smooth'}); }, 600); }
   var f = document.getElementById('plan');
   f.addEventListener('submit', function(e){ e.preventDefault(); document.querySelector('.plan-grid').classList.add('sent'); window.scrollTo({ top: document.querySelector('.plan-body').offsetTop - 60, behavior: 'smooth' }); });
 })();

@@ -16,12 +16,13 @@
 
 <div class="loader" aria-hidden="true"><svg class="" viewBox="0 0 100 100" aria-hidden="true" ><path d="M50 98V72M50 72C40 74 22 82 12 76C20 70 22 64 18 58C10 58 4 52 2 46C12 46 20 44 24 38C18 30 18 20 22 12C30 20 36 24 42 24C42 16 46 8 50 2C54 8 58 16 58 24C64 24 70 20 78 12C82 20 82 30 76 38C80 44 88 46 98 46C96 52 90 58 82 58C78 64 80 70 88 76C78 82 60 74 50 72Z"></path></svg><div class="word">KABO</div><div class="line"></div><div class="lbl">Khush Aamdeed · Journeys worth remembering</div></div>
 <div class="progress" aria-hidden="true"></div>
+<div class="cur" aria-hidden="true"></div><div class="cur-ring" aria-hidden="true"></div>
 
 <header class="site-head">
   <nav class="nav-l lbl" aria-label="Primary"><a href="#destinations">Destinations</a><a href="#journeys">Journeys</a><a href="#experiences">Experiences</a><a href="#about">About Kabo</a></nav>
   <a href="#top" class="brand" aria-label="Kabo home"><svg class="" viewBox="0 0 100 100" aria-hidden="true" ><path d="M50 98V72M50 72C40 74 22 82 12 76C20 70 22 64 18 58C10 58 4 52 2 46C12 46 20 44 24 38C18 30 18 20 22 12C30 20 36 24 42 24C42 16 46 8 50 2C54 8 58 16 58 24C64 24 70 20 78 12C82 20 82 30 76 38C80 44 88 46 98 46C96 52 90 58 82 58C78 64 80 70 88 76C78 82 60 74 50 72Z"></path></svg><span>KABO</span></a>
-  <div class="nav-r lbl"><a href="tel:">[+91 Phone]</a><a href="#contact">Contact</a></div>
-  <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><i></i></button>
+  <div class="nav-r lbl"><a href="tel:">[+91 Phone]</a><button class="sound" aria-pressed="false" aria-label="Turn ambient sound on"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lbl sound-t">Sound off</span></button><a href="plan-your-trip.html" class="head-cta">Plan your trip</a></div>
+  <div class="head-mob"><button class="sound" aria-pressed="false" aria-label="Turn ambient sound on"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lbl sound-t">Sound off</span></button><button class="menu-btn" aria-label="Open menu" aria-expanded="false"><i></i></button></div>
 </header>
 
 <div class="menu" aria-hidden="true">
@@ -40,12 +41,13 @@
     <div class="motes" aria-hidden="true"><i style="left:0%;animation-duration:14s;animation-delay:-0.0s;opacity:0.25"></i><i style="left:37%;animation-duration:18s;animation-delay:-2.3s;opacity:0.40"></i><i style="left:74%;animation-duration:22s;animation-delay:-4.6s;opacity:0.55"></i><i style="left:11%;animation-duration:26s;animation-delay:-6.9s;opacity:0.70"></i><i style="left:48%;animation-duration:30s;animation-delay:-9.2s;opacity:0.25"></i><i style="left:85%;animation-duration:14s;animation-delay:-11.5s;opacity:0.40"></i><i style="left:22%;animation-duration:18s;animation-delay:-13.8s;opacity:0.55"></i><i style="left:59%;animation-duration:22s;animation-delay:-16.1s;opacity:0.70"></i><i style="left:96%;animation-duration:26s;animation-delay:-18.4s;opacity:0.25"></i><i style="left:33%;animation-duration:30s;animation-delay:-20.7s;opacity:0.40"></i><i style="left:70%;animation-duration:14s;animation-delay:-23.0s;opacity:0.55"></i><i style="left:7%;animation-duration:18s;animation-delay:-25.3s;opacity:0.70"></i><i style="left:44%;animation-duration:22s;animation-delay:-27.6s;opacity:0.25"></i><i style="left:81%;animation-duration:26s;animation-delay:-29.9s;opacity:0.40"></i><i style="left:18%;animation-duration:30s;animation-delay:-32.2s;opacity:0.55"></i><i style="left:55%;animation-duration:14s;animation-delay:-34.5s;opacity:0.70"></i></div>
     <div class="scene">
       <div class="win">
-        <video class="cover" muted loop playsinline autoplay preload="auto" poster="01-hero-houseboats.jpg" data-src="v1-hero-nigeen.mp4" aria-label="Shikaras gliding past a houseboat on Nigeen Lake"></video>
+        <video class="cover hero-vid" muted loop playsinline autoplay preload="auto" poster="01-hero-houseboats.jpg" data-src="v1-hero-nigeen.mp4" aria-label="Shikaras gliding past a houseboat on Nigeen Lake"></video>
+        <canvas class="lake-gl" aria-hidden="true"></canvas>
         <div class="ring"></div>
       </div>
     </div>
     <div class="shade"></div>
-    <div class="hero-top"><p class="lbl">Khush Aamdeed · Welcome</p><h1 class="h-xl">Journeys<br>worth</h1></div>
+    <div class="hero-top"><p class="lbl">Khush Aamdeed · Welcome</p><h1 class="h-xl">Journeys<br>worth</h1><p class="touch-hint"><i></i><span>Touch the water</span></p><button class="film-btn" type="button"><span class="ac" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"></path></svg></span><span class="lbl">Watch the film</span></button></div>
     <div class="hero-bot"><p class="h-xl" style="font-style:italic">remembering.</p><div class="scroll-cue"><span class="lbl">Scroll to begin</span><svg viewBox="0 0 28 16" fill="none" stroke="#F3EEE4" stroke-width="1.2" aria-hidden="true"><path d="M2 2l12 12L26 2"></path></svg></div></div>
     <div class="hero-copy"><p class="lbl" style="color:var(--ivory);margin-bottom:10px">Curated journeys &amp; travel experiences</p><p>At Kabo, we believe a good journey begins long before departure. Explore our journeys or tell us what you have in mind, and we can begin planning.</p></div>
     <button class="pause" aria-label="Pause background video"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3" height="12"></rect><rect x="9" y="1" width="3" height="12"></rect></svg></button>
@@ -65,6 +67,22 @@
 
 <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Srinagar</span><b>✦</b><span>Gulmarg</span><b>✦</b><span>Pahalgam</span><b>✦</b><span>Sonamarg</span><b>✦</b><span>Ladakh</span><b>✦</b><span>Kerala</span><b>✦</b><span>Maldives</span><b>✦</b><span>Houseboats</span><b>✦</b><span>Shikaras</span><b>✦</b><span>Kahwa</span><b>✦</b><span>Srinagar</span><b>✦</b><span>Gulmarg</span><b>✦</b><span>Pahalgam</span><b>✦</b><span>Sonamarg</span><b>✦</b><span>Ladakh</span><b>✦</b><span>Kerala</span><b>✦</b><span>Maldives</span><b>✦</b><span>Houseboats</span><b>✦</b><span>Shikaras</span><b>✦</b><span>Kahwa</span><b>✦</b></div></div>
 
+
+<!-- THE KABO WAY: editorial story block -->
+<section class="sec story" aria-label="The Kabo way">
+  <div class="lattice" style="opacity:.04" aria-hidden="true"><svg><defs><pattern id="lt-story" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M32 0L64 32L32 64L0 32Z M32 12L52 32L32 52L12 32Z M0 0L12 12M64 0L52 12M0 64L12 52M64 64L52 52" fill="none" stroke="#D9A441" stroke-width="1"></path></pattern></defs><rect width="100%" height="100%" fill="url(#lt-story)"></rect></svg></div>
+  <div class="wrap story-grid">
+    <div class="story-media arch clip par"><img class="cover" src="04-ornate-houseboat.jpg" alt="Carved wooden houseboat reflected in still water" loading="lazy"></div>
+    <div class="story-copy">
+      <p class="story-kicker lbl rv">The Kabo way</p>
+      <h2 class="h-l mask"><span><span style="--d:0">Good journeys begin</span></span><span><span style="--d:1">with <em>good planning.</em></span></span></h2>
+      <div class="orn rv" aria-hidden="true" style="justify-content:flex-start"><i style="transform-origin:left"></i><svg class="" viewBox="0 0 100 100" aria-hidden="true" ><path d="M50 98V72M50 72C40 74 22 82 12 76C20 70 22 64 18 58C10 58 4 52 2 46C12 46 20 44 24 38C18 30 18 20 22 12C30 20 36 24 42 24C42 16 46 8 50 2C54 8 58 16 58 24C64 24 70 20 78 12C82 20 82 30 76 38C80 44 88 46 98 46C96 52 90 58 82 58C78 64 80 70 88 76C78 82 60 74 50 72Z"></path></svg></div>
+      <p class="rv story-p">Every traveller has a different idea of a good journey. Some want time to slow down; others want to see as much as they can. Kabo brings the details of a trip together with care, so that the journey can reflect the people taking it.</p>
+      <div class="rv"><a href="#about" class="arrow-link "><span class="ac" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></span><span class="lbl">Our story</span></a></div>
+    </div>
+  </div>
+</section>
+
 <!-- SPOTLIGHT -->
 <section class="sec spot" id="destinations">
   <div class="lattice" style="opacity:.04" aria-hidden="true"><svg><defs><pattern id="lt-spot" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M32 0L64 32L32 64L0 32Z M32 12L52 32L32 52L12 32Z M0 0L12 12M64 0L52 12M0 64L12 52M64 64L52 52" fill="none" stroke="#D9A441" stroke-width="1"></path></pattern></defs><rect width="100%" height="100%" fill="url(#lt-spot)"></rect></svg></div>
@@ -82,7 +100,7 @@
           <div class="rv" style="--d:3"><dt class="lbl">Journeys available</dt><dd>[#]</dd></div>
         </dl>
       </div>
-      <div class="rv" style="display:flex;gap:22px;flex-wrap:wrap;align-items:center"><a href="#" class="btn btn-ivory">Explore <span data-k="name">Kashmir</span></a><a href="#" class="lbl link-u" style="color:var(--ivory)">All destinations →</a></div>
+      <div class="rv" style="display:flex;gap:22px;flex-wrap:wrap;align-items:center"><a href="#" class="btn btn-ivory">Explore <span data-k="name">Kashmir</span></a><a href="#" class="arrow-link "><span class="ac" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></span><span class="lbl">All destinations</span></a></div>
     </div>
     <div class="spot-media arch clip par">
       <video class="cover xf" muted loop playsinline preload="none" poster="02-dal-shikaras.jpg" data-src="v2-spotlight-dal.mp4" aria-label="Dal Lake beneath snow-capped mountains"></video>
@@ -97,10 +115,30 @@
   <div class="pin">
     <div class="wrap dest-head">
       <div><p class="eyebrow lbl rv"><svg class="" viewBox="0 0 100 100" aria-hidden="true" ><path d="M50 98V72M50 72C40 74 22 82 12 76C20 70 22 64 18 58C10 58 4 52 2 46C12 46 20 44 24 38C18 30 18 20 22 12C30 20 36 24 42 24C42 16 46 8 50 2C54 8 58 16 58 24C64 24 70 20 78 12C82 20 82 30 76 38C80 44 88 46 98 46C96 52 90 58 82 58C78 64 80 70 88 76C78 82 60 74 50 72Z"></path></svg><span class="num">02</span><span class="rule"></span><span>Destinations</span></p><h2 class="h-l mask"><span><span style="--d:0">Find somewhere</span></span><span><span style="--d:1"><em>wonderful</em> to go.</span></span></h2></div>
-      <a href="#" class="lbl link-u rv" style="color:var(--ivory)">Explore all →</a>
+      <a href="#" class="arrow-link rv"><span class="ac" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></span><span class="lbl">Explore all</span></a>
     </div>
     <div class="dest-rail"><a href="#" class="card rv" style="--d:0"><div class="ph arch par"><img class="cover" src="03-srinagar-houseboats.jpg" alt="Houseboats on Dal Lake, Srinagar" loading="lazy"></div><span class="lbl saffron">01 · Kashmir</span><span class="name">Srinagar</span><p>Houseboats, shikaras and Mughal gardens on Dal Lake.</p></a><a href="#" class="card rv" style="--d:1"><div class="ph arch par"><img class="cover" src="10-gulmarg-gondola.jpg" alt="Gondola above the meadows of Gulmarg" loading="lazy"></div><span class="lbl saffron">02 · Kashmir</span><span class="name">Gulmarg</span><p>Meadows of flowers in summer, deep snow in winter.</p></a><a href="#" class="card rv" style="--d:2"><div class="ph arch par"><img class="cover" src="05-pahalgam-meadow.jpg" alt="Horse grazing in a Pahalgam meadow" loading="lazy"></div><span class="lbl saffron">03 · Kashmir</span><span class="name">Pahalgam</span><p>The valley of shepherds, rivers and pine forest.</p></a><a href="#" class="card rv" style="--d:0"><div class="ph arch par"><img class="cover" src="14-ladakh-lake.jpg" alt="Still lake below the Ladakh mountains" loading="lazy"></div><span class="lbl saffron">04 · India</span><span class="name">Ladakh</span><p>High desert, blue lakes and quiet monasteries.</p></a><a href="#" class="card rv" style="--d:1"><div class="ph arch par"><img class="cover" src="13-kerala.jpg" alt="Kerala houseboat on palm-lined backwaters" loading="lazy"></div><span class="lbl saffron">05 · India</span><span class="name">Kerala</span><p>Slow days on the palm-lined backwaters.</p></a><a href="#" class="card rv" style="--d:2"><div class="ph arch par"><img class="cover" src="15-maldives.jpg" alt="Overwater villas in the Maldives" loading="lazy"></div><span class="lbl saffron">06 · International</span><span class="name">Maldives</span><p>Overwater villas and lagoon-blue calm.</p></a></div>
     <div class="rail-hint lbl" aria-hidden="true"><span>Swipe</span><i><b></b></i></div>
+  </div>
+</section>
+
+
+<!-- SEASONS: pinned. One valley in four seasons, with petals, pollen, chinar leaves and snow -->
+<section class="seasons" id="seasons" aria-label="Four seasons of Kashmir">
+  <div class="s-stage">
+    <img class="s-img on" src="06-tulip-garden.jpg" alt="Tulip garden in spring" loading="lazy">
+    <img class="s-img" src="05-pahalgam-meadow.jpg" alt="Green meadow in summer" loading="lazy">
+    <img class="s-img" src="19-autumn-chinars.jpg" alt="Chinars turning copper by the river in autumn" loading="lazy">
+    <img class="s-img" src="20-winter-shikaras.jpg" alt="Snow on the shikaras in winter" loading="lazy">
+    <canvas class="s-fx" aria-hidden="true"></canvas>
+    <div class="s-shade"></div>
+    <div class="s-copy">
+      <p class="eyebrow lbl rv"><svg class="" viewBox="0 0 100 100" aria-hidden="true" ><path d="M50 98V72M50 72C40 74 22 82 12 76C20 70 22 64 18 58C10 58 4 52 2 46C12 46 20 44 24 38C18 30 18 20 22 12C30 20 36 24 42 24C42 16 46 8 50 2C54 8 58 16 58 24C64 24 70 20 78 12C82 20 82 30 76 38C80 44 88 46 98 46C96 52 90 58 82 58C78 64 80 70 88 76C78 82 60 74 50 72Z"></path></svg><span class="num">03</span><span class="rule"></span><span>One valley, four seasons</span></p>
+      <h2 class="s-name serif">Spring</h2>
+      <p class="s-line">Tulip gardens open below the hills, and the valley wakes in colour.</p>
+    </div>
+    <div class="s-count" aria-hidden="true"><span class="serif s-num">01</span><span class="lbl">of 04</span></div>
+    <div class="dial" role="group" aria-label="Choose a season"><span class="pill" aria-hidden="true"></span><button aria-pressed="true"><span>Spring</span></button><button aria-pressed="false"><span>Summer</span></button><button aria-pressed="false"><span>Autumn</span></button><button aria-pressed="false"><span>Winter</span></button></div>
   </div>
 </section>
 
@@ -108,10 +146,11 @@
 <section class="sec journeys" id="journeys">
   <div class="lattice" style="opacity:.05" aria-hidden="true"><svg><defs><pattern id="lt-j" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M32 0L64 32L32 64L0 32Z M32 12L52 32L32 52L12 32Z M0 0L12 12M64 0L52 12M0 64L12 52M64 64L52 52" fill="none" stroke="#7A5C2E" stroke-width="1"></path></pattern></defs><rect width="100%" height="100%" fill="url(#lt-j)"></rect></svg></div>
   <div class="wrap" style="position:relative">
-    <p class="eyebrow lbl rv" style="color:#7A5C2E"><svg class="" viewBox="0 0 100 100" aria-hidden="true" ><path d="M50 98V72M50 72C40 74 22 82 12 76C20 70 22 64 18 58C10 58 4 52 2 46C12 46 20 44 24 38C18 30 18 20 22 12C30 20 36 24 42 24C42 16 46 8 50 2C54 8 58 16 58 24C64 24 70 20 78 12C82 20 82 30 76 38C80 44 88 46 98 46C96 52 90 58 82 58C78 64 80 70 88 76C78 82 60 74 50 72Z"></path></svg><span class="num">03</span><span class="rule"></span><span>Journeys &amp; packages</span></p>
+    <p class="eyebrow lbl rv" style="color:#7A5C2E"><svg class="" viewBox="0 0 100 100" aria-hidden="true" ><path d="M50 98V72M50 72C40 74 22 82 12 76C20 70 22 64 18 58C10 58 4 52 2 46C12 46 20 44 24 38C18 30 18 20 22 12C30 20 36 24 42 24C42 16 46 8 50 2C54 8 58 16 58 24C64 24 70 20 78 12C82 20 82 30 76 38C80 44 88 46 98 46C96 52 90 58 82 58C78 64 80 70 88 76C78 82 60 74 50 72Z"></path></svg><span class="num">04</span><span class="rule"></span><span>Journeys &amp; packages</span></p>
     <h2 class="h-l mask"><span><span style="--d:0">Journeys designed around</span></span><span><span style="--d:1">the way <em>you</em> travel.</span></span></h2>
     <div class="chips rv"><span class="chip">Kashmir holidays</span><span class="chip">Family</span><span class="chip">Honeymoons</span><span class="chip">Adventure &amp; trekking</span><span class="chip">Short breaks</span><span class="chip">Group journeys</span><span class="chip">India &amp; international</span></div>
     <div class="pk-rail"><article class="pk rv" style="--d:0"><div class="ph par"><video class="cover" muted loop playsinline preload="none" poster="16-calm-lake.jpg" data-src="v7-misty-boating.mp4" aria-label="Misty boat ride on Dal Lake"></video><span class="tag lbl">Sample journey</span></div><div class="body"><div class="meta"><span class="lbl">Kashmir</span><span class="lbl">[6 nights]</span><span class="lbl">Couples</span></div><h3>Houseboats &amp; Shikaras</h3><p>Slow mornings on Dal Lake, a carved houseboat stay and sunset shikara rides.</p><div class="acts"><a href="#" class="lbl">View itinerary →</a><a href="plan-your-trip.html" class="lbl">Enquire</a></div></div></article><article class="pk rv" style="--d:1"><div class="ph par"><img class="cover" src="06-tulip-garden.jpg" alt="Tulip garden in bloom" loading="lazy"><span class="tag lbl">Sample journey</span></div><div class="body"><div class="meta"><span class="lbl">Kashmir</span><span class="lbl">[8 nights]</span><span class="lbl">Families</span></div><h3>Tulips &amp; Meadows</h3><p>Spring in the valley: tulip gardens, Gulmarg gondola and pony rides in Pahalgam.</p><div class="acts"><a href="#" class="lbl">View itinerary →</a><a href="plan-your-trip.html" class="lbl">Enquire</a></div></div></article><article class="pk rv" style="--d:2"><div class="ph par"><img class="cover" src="09-hiker-meadow.jpg" alt="Hiker resting on a green mountain slope" loading="lazy"><span class="tag lbl">Sample journey</span></div><div class="body"><div class="meta"><span class="lbl">Kashmir</span><span class="lbl">[7 nights]</span><span class="lbl">Adventure</span></div><h3>Alpine Lakes Trek</h3><p>Guided days in the high meadows, with comfortable nights between trails.</p><div class="acts"><a href="#" class="lbl">View itinerary →</a><a href="plan-your-trip.html" class="lbl">Enquire</a></div></div></article></div>
+    <div class="rv" style="margin-top:34px"><a href="#" class="arrow-link on-light "><span class="ac" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"></path></svg></span><span class="lbl">See all journeys</span></a></div>
   </div>
 </section>
 
@@ -122,7 +161,7 @@
   <div class="wrap exp-grid">
     <div class="exp-media arch clip"><video class="cover xf" muted loop playsinline preload="none" poster="08-floating-market.jpg" data-src="v4-culture-boatman.mp4" aria-label="A boatman on a still lake" style="opacity:1"></video><img class="cover xf" src="12-kahwa.jpg" alt="Kahwa being poured from a brass pot" loading="lazy" style="opacity:0"><img class="cover xf" src="18-snow-horses.jpg" alt="Horse riders crossing a snowfield" loading="lazy" style="opacity:0"><video class="cover xf" muted loop playsinline preload="none" poster="17-pahalgam-river.jpg" data-src="v3-nature-valley.mp4" aria-label="Aerial view of a pine valley" style="opacity:0"></video><img class="cover xf" src="14-ladakh-lake.jpg" alt="Mountain lake in Ladakh" loading="lazy" style="opacity:0"><img class="cover xf" src="04-ornate-houseboat.jpg" alt="Carved wooden houseboat reflected in still water" loading="lazy" style="opacity:0"><img class="cover xf" src="06-tulip-garden.jpg" alt="Tulip garden in bloom below the hills" loading="lazy" style="opacity:0"><span class="cap lbl">Culture &amp; heritage</span></div>
     <div>
-      <p class="eyebrow lbl rv"><svg class="" viewBox="0 0 100 100" aria-hidden="true" ><path d="M50 98V72M50 72C40 74 22 82 12 76C20 70 22 64 18 58C10 58 4 52 2 46C12 46 20 44 24 38C18 30 18 20 22 12C30 20 36 24 42 24C42 16 46 8 50 2C54 8 58 16 58 24C64 24 70 20 78 12C82 20 82 30 76 38C80 44 88 46 98 46C96 52 90 58 82 58C78 64 80 70 88 76C78 82 60 74 50 72Z"></path></svg><span class="num">04</span><span class="rule"></span><span>Experiences</span></p>
+      <p class="eyebrow lbl rv"><svg class="" viewBox="0 0 100 100" aria-hidden="true" ><path d="M50 98V72M50 72C40 74 22 82 12 76C20 70 22 64 18 58C10 58 4 52 2 46C12 46 20 44 24 38C18 30 18 20 22 12C30 20 36 24 42 24C42 16 46 8 50 2C54 8 58 16 58 24C64 24 70 20 78 12C82 20 82 30 76 38C80 44 88 46 98 46C96 52 90 58 82 58C78 64 80 70 88 76C78 82 60 74 50 72Z"></path></svg><span class="num">05</span><span class="rule"></span><span>Experiences</span></p>
       <h2 class="h-l mask"><span><span style="--d:0">Travel</span></span><span><span style="--d:1">beyond the</span></span><span><span style="--d:2"><em>itinerary.</em></span></span></h2>
       <div style="margin-top:30px"><div class="acc rv" data-open style="--d:0"><button aria-expanded="true">Culture &amp; heritage<span aria-hidden="true">−</span></button><div class="panel"><div><p>Dawn at the floating vegetable market, Mughal gardens, old Srinagar and the craftspeople behind papier mâché, sozni and pashmina.</p></div></div></div><div class="acc rv" style="--d:1"><button aria-expanded="false">Local food<span aria-hidden="true">+</span></button><div class="panel"><div><p>Saffron kahwa poured from a samovar, a wazwan feast, and bakeries that wake before the city does.</p></div></div></div><div class="acc rv" style="--d:2"><button aria-expanded="false">Adventure &amp; trekking<span aria-hidden="true">+</span></button><div class="panel"><div><p>Pony treks, alpine lake walks and winter days in the snow, paced to suit you.</p></div></div></div><div class="acc rv" style="--d:3"><button aria-expanded="false">Nature &amp; wildlife<span aria-hidden="true">+</span></button><div class="panel"><div><p>Pine valleys, glacier-fed rivers and meadows that change colour with every season.</p></div></div></div><div class="acc rv" style="--d:3"><button aria-expanded="false">Scenic drives<span aria-hidden="true">+</span></button><div class="panel"><div><p>Long, unhurried roads over high passes, with stops wherever the view asks for one.</p></div></div></div><div class="acc rv" style="--d:3"><button aria-expanded="false">Stays<span aria-hidden="true">+</span></button><div class="panel"><div><p>Carved cedar houseboats, mountain lodges and hotels chosen for comfort. [Confirm partners.]</p></div></div></div><div class="acc rv" style="--d:3"><button aria-expanded="false">Family experiences<span aria-hidden="true">+</span></button><div class="panel"><div><p>Tulip gardens in spring, gentle shikara rides and days planned around little legs.</p></div></div></div></div>
     </div>
@@ -147,11 +186,31 @@
   </div>
 </section>
 
+
+<!-- JOURNEY BUILDER -->
+<section class="sec builder" id="builder" aria-label="Design your journey">
+  <div class="lattice" style="opacity:.04" aria-hidden="true"><svg><defs><pattern id="lt-b" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M32 0L64 32L32 64L0 32Z M32 12L52 32L32 52L12 32Z M0 0L12 12M64 0L52 12M0 64L12 52M64 64L52 52" fill="none" stroke="#D9A441" stroke-width="1"></path></pattern></defs><rect width="100%" height="100%" fill="url(#lt-b)"></rect></svg></div>
+  <div class="wrap jb">
+    <div class="jb-controls">
+      <p class="eyebrow lbl rv"><svg class="" viewBox="0 0 100 100" aria-hidden="true" ><path d="M50 98V72M50 72C40 74 22 82 12 76C20 70 22 64 18 58C10 58 4 52 2 46C12 46 20 44 24 38C18 30 18 20 22 12C30 20 36 24 42 24C42 16 46 8 50 2C54 8 58 16 58 24C64 24 70 20 78 12C82 20 82 30 76 38C80 44 88 46 98 46C96 52 90 58 82 58C78 64 80 70 88 76C78 82 60 74 50 72Z"></path></svg><span class="num">06</span><span class="rule"></span><span>Design your journey</span></p>
+      <h2 class="h-l mask"><span><span style="--d:0">Your Kashmir,</span></span><span><span style="--d:1">in three <em>taps.</em></span></span></h2>
+      <p class="rv jb-sub">Pick a mood, a season and how long you have. A sample journey assembles itself, ready to send to Kabo.</p>
+      <div class="jb-grp rv"><span class="lbl">Mood</span><div class="jb-chips" data-g="mood"><button class="jb-chip" aria-pressed="true">Slow and romantic</button><button class="jb-chip" aria-pressed="false">Family</button><button class="jb-chip" aria-pressed="false">Adventure</button></div></div>
+      <div class="jb-grp rv"><span class="lbl">Season</span><div class="jb-chips" data-g="season"><button class="jb-chip" aria-pressed="true">Spring</button><button class="jb-chip" aria-pressed="false">Summer</button><button class="jb-chip" aria-pressed="false">Autumn</button><button class="jb-chip" aria-pressed="false">Winter</button></div></div>
+      <div class="jb-grp rv"><label class="lbl" for="jb-nights">Nights</label><div class="jb-range"><input id="jb-nights" type="range" min="3" max="9" value="5"><output for="jb-nights" class="serif">5</output></div></div>
+      <button class="btn btn-saffron jb-go magnetic rv" type="button">Design my journey →</button>
+    </div>
+    <div class="jb-card rv" aria-live="polite">
+      <div class="jb-empty"><svg class="" viewBox="0 0 100 100" aria-hidden="true" ><path d="M50 98V72M50 72C40 74 22 82 12 76C20 70 22 64 18 58C10 58 4 52 2 46C12 46 20 44 24 38C18 30 18 20 22 12C30 20 36 24 42 24C42 16 46 8 50 2C54 8 58 16 58 24C64 24 70 20 78 12C82 20 82 30 76 38C80 44 88 46 98 46C96 52 90 58 82 58C78 64 80 70 88 76C78 82 60 74 50 72Z"></path></svg><p class="serif">Your journey appears here</p><p>Choose your options, then press Design my journey.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- TESTIMONIALS -->
 <section class="sec voices">
   <svg class="leaf-wm" viewBox="0 0 100 100" aria-hidden="true" ><path d="M50 98V72M50 72C40 74 22 82 12 76C20 70 22 64 18 58C10 58 4 52 2 46C12 46 20 44 24 38C18 30 18 20 22 12C30 20 36 24 42 24C42 16 46 8 50 2C54 8 58 16 58 24C64 24 70 20 78 12C82 20 82 30 76 38C80 44 88 46 98 46C96 52 90 58 82 58C78 64 80 70 88 76C78 82 60 74 50 72Z"></path></svg>
   <div class="wrap" style="position:relative">
-    <p class="eyebrow lbl rv"><svg class="" viewBox="0 0 100 100" aria-hidden="true" ><path d="M50 98V72M50 72C40 74 22 82 12 76C20 70 22 64 18 58C10 58 4 52 2 46C12 46 20 44 24 38C18 30 18 20 22 12C30 20 36 24 42 24C42 16 46 8 50 2C54 8 58 16 58 24C64 24 70 20 78 12C82 20 82 30 76 38C80 44 88 46 98 46C96 52 90 58 82 58C78 64 80 70 88 76C78 82 60 74 50 72Z"></path></svg><span class="num">05</span><span class="rule"></span><span>From our travellers</span></p>
+    <p class="eyebrow lbl rv"><svg class="" viewBox="0 0 100 100" aria-hidden="true" ><path d="M50 98V72M50 72C40 74 22 82 12 76C20 70 22 64 18 58C10 58 4 52 2 46C12 46 20 44 24 38C18 30 18 20 22 12C30 20 36 24 42 24C42 16 46 8 50 2C54 8 58 16 58 24C64 24 70 20 78 12C82 20 82 30 76 38C80 44 88 46 98 46C96 52 90 58 82 58C78 64 80 70 88 76C78 82 60 74 50 72Z"></path></svg><span class="num">07</span><span class="rule"></span><span>From our travellers</span></p>
     <h2 class="h-l mask"><span><span style="--d:0">Kind words from</span></span><span><span style="--d:1">the <em>road.</em></span></span></h2>
     <div style="height:36px"></div>
     <div class="q-rail"><figure class="q rv" style="--d:0"><div class="stars" aria-label="Five stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.1L12 17.8 5.7 21.3l1.7-7.1L2 9.5l7.1-.6z"></path></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.1L12 17.8 5.7 21.3l1.7-7.1L2 9.5l7.1-.6z"></path></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.1L12 17.8 5.7 21.3l1.7-7.1L2 9.5l7.1-.6z"></path></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.1L12 17.8 5.7 21.3l1.7-7.1L2 9.5l7.1-.6z"></path></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.1L12 17.8 5.7 21.3l1.7-7.1L2 9.5l7.1-.6z"></path></svg></div><span class="mark" aria-hidden="true">“</span><blockquote>[Verified guest testimonial, two or three sentences, published with permission.]</blockquote><figcaption class="lbl">[Guest name] · [Trip, month]</figcaption></figure><figure class="q rv" style="--d:1"><div class="stars" aria-label="Five stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.1L12 17.8 5.7 21.3l1.7-7.1L2 9.5l7.1-.6z"></path></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.1L12 17.8 5.7 21.3l1.7-7.1L2 9.5l7.1-.6z"></path></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.1L12 17.8 5.7 21.3l1.7-7.1L2 9.5l7.1-.6z"></path></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.1L12 17.8 5.7 21.3l1.7-7.1L2 9.5l7.1-.6z"></path></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.1L12 17.8 5.7 21.3l1.7-7.1L2 9.5l7.1-.6z"></path></svg></div><span class="mark" aria-hidden="true">“</span><blockquote>[Verified guest testimonial, two or three sentences, published with permission.]</blockquote><figcaption class="lbl">[Guest name] · [Trip, month]</figcaption></figure><figure class="q rv" style="--d:2"><div class="stars" aria-label="Five stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.1L12 17.8 5.7 21.3l1.7-7.1L2 9.5l7.1-.6z"></path></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.1L12 17.8 5.7 21.3l1.7-7.1L2 9.5l7.1-.6z"></path></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.1L12 17.8 5.7 21.3l1.7-7.1L2 9.5l7.1-.6z"></path></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.1L12 17.8 5.7 21.3l1.7-7.1L2 9.5l7.1-.6z"></path></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7.1L12 17.8 5.7 21.3l1.7-7.1L2 9.5l7.1-.6z"></path></svg></div><span class="mark" aria-hidden="true">“</span><blockquote>[Verified guest testimonial, two or three sentences, published with permission.]</blockquote><figcaption class="lbl">[Guest name] · [Trip, month]</figcaption></figure></div>
@@ -177,6 +236,25 @@
   </div>
 </section>
 
+
+<!-- NEWSLETTER -->
+<section class="sec news" aria-label="Newsletter">
+  <div class="lattice" style="opacity:.05" aria-hidden="true"><svg><defs><pattern id="lt-news" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M32 0L64 32L32 64L0 32Z M32 12L52 32L32 52L12 32Z M0 0L12 12M64 0L52 12M0 64L12 52M64 64L52 52" fill="none" stroke="#7A5C2E" stroke-width="1"></path></pattern></defs><rect width="100%" height="100%" fill="url(#lt-news)"></rect></svg></div>
+  <div class="wrap news-grid">
+    <div>
+      <p class="lbl rv" style="color:var(--bronze)">Newsletter</p>
+      <h2 class="h-l mask"><span><span style="--d:0">Letters from</span></span><span><span style="--d:1">the <em>valley.</em></span></span></h2>
+      <p class="rv" style="color:#4A4640;max-width:420px;margin:18px 0 0">Seasonal notes from Kashmir: when the tulips open, the first snow on Gulmarg, and new journeys as they are ready.</p>
+    </div>
+    <form class="news-form rv" novalidate>
+      <div class="news-row"><label><span class="lbl">First name</span><input name="fname" autocomplete="given-name"></label><label><span class="lbl">Email</span><input name="email" type="email" autocomplete="email" required></label></div>
+      <label class="consent"><input type="checkbox" required><span>I agree to receive Kabo's newsletter and accept the <a href="#">privacy policy</a>.</span></label>
+      <button class="btn btn-dark" type="submit">Subscribe</button>
+      <p class="news-ok" role="status" hidden>Shukriya. You are on the list. [Demo only: connect to the newsletter service before launch.]</p>
+    </form>
+  </div>
+</section>
+
 </main>
 
 <footer class="foot" id="contact">
@@ -191,6 +269,16 @@
     <div class="foot-bottom"><span class="lbl" style="font-size:10px">© Kabo Tour and Travels</span><span class="lbl" style="font-size:10px">Placeholder media: Unsplash photos, Pexels video</span></div>
   </div>
 </footer>
+
+
+<div class="film" hidden role="dialog" aria-modal="true" aria-label="Kabo film">
+  <video class="film-v" muted playsinline preload="none"></video>
+  <div class="film-ui">
+    <p class="film-cap serif"></p>
+    <div class="film-dots" aria-hidden="true"></div>
+  </div>
+  <button class="film-x" type="button" aria-label="Close film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
 
 <div class="cta-bar">
   <a href="plan-your-trip.html" class="btn btn-ivory"><svg class="" viewBox="0 0 100 100" aria-hidden="true" ><path d="M50 98V72M50 72C40 74 22 82 12 76C20 70 22 64 18 58C10 58 4 52 2 46C12 46 20 44 24 38C18 30 18 20 22 12C30 20 36 24 42 24C42 16 46 8 50 2C54 8 58 16 58 24C64 24 70 20 78 12C82 20 82 30 76 38C80 44 88 46 98 46C96 52 90 58 82 58C78 64 80 70 88 76C78 82 60 74 50 72Z"></path></svg>Plan your trip</a>
