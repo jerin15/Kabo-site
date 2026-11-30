@@ -430,3 +430,101 @@ button{font:inherit;color:inherit}
   .lake-gl{display:none}.gl-on .hero-vid{opacity:1}
   .jb-days li,.jb-route .draw,.jb-route circle{opacity:1;transform:none;stroke-dashoffset:0}
 }
+
+/* =========================================================
+   Miralago-inspired layer: header CTA, sound, round-arrow links,
+   film, editorial story, newsletter
+   ========================================================= */
+
+/* Header */
+.head-mob{display:flex;align-items:center;gap:10px}
+.head-cta{display:inline-flex;align-items:center;min-height:42px;padding:0 20px;border:1px solid rgba(243,238,228,.55);border-radius:999px;color:var(--ivory);transition:background .4s,color .4s}
+.head-cta:hover{background:var(--ivory);color:var(--ink)}
+.sound{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 6px;background:none;border:0;color:var(--ivory);cursor:pointer}
+.sound .sound-t{font-size:10px;color:var(--ivory)}
+.eq{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
+.eq i{display:block;width:2px;height:4px;background:var(--saffron);border-radius:1px;transition:height .3s}
+.sound[aria-pressed=true] .eq i{animation:eq 1s ease-in-out infinite alternate}
+.sound[aria-pressed=true] .eq i:nth-child(2){animation-delay:-.3s}.sound[aria-pressed=true] .eq i:nth-child(3){animation-delay:-.6s}.sound[aria-pressed=true] .eq i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{from{height:3px}to{height:14px}}
+.head-mob .sound .sound-t{display:none}
+@media (min-width:1100px){.head-mob{display:none}}
+
+/* Round-arrow "discover" links */
+.arrow-link{display:inline-flex;align-items:center;gap:14px;min-height:48px;color:var(--ivory)}
+.arrow-link .ac{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid rgba(243,238,228,.45);display:flex;align-items:center;justify-content:center;overflow:hidden;transition:border-color .4s,background .4s}
+.arrow-link .ac svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4;transition:transform .5s var(--ease)}
+.arrow-link .lbl{color:inherit}
+.arrow-link:hover .ac{background:var(--saffron);border-color:var(--saffron);color:var(--ink)}
+.arrow-link:hover .ac svg{transform:translateX(3px)}
+.arrow-link.on-light{color:var(--ink)}
+.arrow-link.on-light .ac{border-color:rgba(22,24,26,.4)}
+
+/* Watch the film */
+.film-btn{display:inline-flex;align-items:center;gap:12px;margin-top:18px;min-height:48px;padding:0;background:none;border:0;color:var(--ivory);cursor:pointer}
+.film-btn .ac{width:44px;height:44px;border-radius:50%;border:1px solid rgba(243,238,228,.55);display:flex;align-items:center;justify-content:center;transition:background .4s,border-color .4s}
+.film-btn .ac svg{width:14px;height:14px;fill:var(--ivory);margin-left:2px;transition:fill .4s}
+.film-btn .lbl{color:var(--ivory)}
+.film-btn:hover .ac{background:var(--saffron);border-color:var(--saffron)}
+.film-btn:hover .ac svg{fill:var(--ink)}
+.film{position:fixed;inset:0;z-index:120;background:#000;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .6s}
+.film.open{opacity:1}
+.film[hidden]{display:none}
+.film-v{width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.film-v.fade{opacity:0}
+.film-ui{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(30px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;pointer-events:none;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.film-cap{margin:0;font-size:clamp(30px,5vw,56px);line-height:1;font-style:italic}
+.film-dots{display:flex;gap:6px}
+.film-dots i{flex:1;max-width:80px;height:2px;background:rgba(243,238,228,.3);position:relative;overflow:hidden}
+.film-dots i b{position:absolute;inset:0;background:var(--saffron);transform-origin:left;transform:scaleX(0)}
+.film-dots i.done b{transform:scaleX(1)}
+.film-x{position:absolute;top:calc(16px + env(safe-area-inset-top));right:16px;width:52px;height:52px;border-radius:50%;border:1px solid rgba(243,238,228,.5);background:rgba(15,16,17,.4);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.film-x svg{width:20px;height:20px;stroke:var(--ivory);stroke-width:1.4;fill:none}
+
+/* Editorial story ("The Kabo way") */
+.story{background:var(--ink)}
+.story-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:center;position:relative}
+.story-media{position:relative;height:min(115vw,560px);overflow:hidden}
+.story-kicker{color:var(--saffron);margin:0 0 18px}
+.story-copy .orn{padding:22px 0}
+.story-p{margin:0 0 26px;color:#D6D0C6;font-size:16px;max-width:500px}
+
+/* Newsletter (light editorial band) */
+.news{background:var(--ivory);color:var(--ink)}
+.news .lbl{color:#4A4640}
+.news-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;position:relative}
+.news-form{display:flex;flex-direction:column;gap:20px}
+.news-row{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.news-form label:not(.consent){display:flex;flex-direction:column;gap:6px}
+.news-form input:not([type=checkbox]){font:inherit;font-size:16px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid rgba(22,24,26,.35);padding:10px 0;min-height:46px;outline:none;border-radius:0}
+.news-form input:focus{border-bottom-color:var(--saffron)}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:13px;color:#4A4640;line-height:1.5}
+.consent input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--bronze)}
+.consent a{text-decoration:underline}
+.news-form .btn{align-self:flex-start;border:0;cursor:pointer}
+.news-ok{margin:0;color:var(--bronze);font-size:14px}
+.news-form.sent .news-row,.news-form.sent .consent,.news-form.sent .btn{display:none}
+
+@media (min-width:700px){
+  .news-row{grid-template-columns:1fr 1fr}
+  .story-media{height:620px}
+}
+@media (min-width:1100px){
+  .story-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:90px}
+  .story-media{height:720px}
+  .news-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:90px;align-items:end}
+  .nav-r .sound .sound-t{display:inline}
+}
+@media (max-width:699px){
+  .film-btn{margin-top:12px}
+  .film-btn .ac{width:40px;height:40px}
+}
+/* hero: touch hint and film button share one row */
+.hero-top .touch-hint{vertical-align:middle;margin-right:22px}
+.hero-top .film-btn{vertical-align:middle;margin-top:12px}
+@media (max-width:699px){.hero-top .touch-hint{margin-right:16px}.hero-top .film-btn{gap:8px}.hero-top .film-btn .lbl{font-size:10px}}
+@media (max-width:1099px){
+  .hero-top .film-btn .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .hero-top .film-btn{margin-top:10px}
+  .hero-top .film-btn .ac{background:rgba(15,16,17,.45)}
+}

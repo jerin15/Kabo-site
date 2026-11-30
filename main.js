@@ -347,3 +347,113 @@
     });
   })();
 })();
+
+/* =========================================================
+   Miralago-inspired layer: film, ambient sound, newsletter
+   ========================================================= */
+(function () {
+  'use strict';
+  var d = document, w = window;
+  var reduce = false; try { reduce = w.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  /* ---------- Watch the film: a reel of Kashmir clips ---------- */
+  (function () {
+    var btn = d.querySelector('.film-btn'), box = d.querySelector('.film'); if (!btn || !box) return;
+    var v = box.querySelector('.film-v'), cap = box.querySelector('.film-cap'), dots = box.querySelector('.film-dots'), x = box.querySelector('.film-x');
+    var heroSrc = (d.querySelector('.hero-vid') || {}).getAttribute ? d.querySelector('.hero-vid').getAttribute('data-src') : '';
+    var base = heroSrc ? heroSrc.replace(/[^/]*$/, '') : '';
+    var reel = [
+      ['v1-hero-nigeen.mp4', 'Nigeen Lake, Srinagar'],
+      ['v2-spotlight-dal.mp4', 'Dal Lake beneath the Zabarwan'],
+      ['v4-culture-boatman.mp4', 'A boatman at first light'],
+      ['v3-nature-valley.mp4', 'The pine valleys'],
+      ['v6-autumn-chinar.mp4', 'Autumn chinars by the river'],
+      ['v5-snow-shikaras.mp4', 'Winter on the shikaras']
+    ];
+    dots.innerHTML = reel.map(function () { return '<i><b></b></i>'; }).join('');
+    var bars = [].slice.call(dots.querySelectorAll('i')), idx = 0, lastFocus = null, raf = 0;
+    function show(i) {
+      idx = i;
+      bars.forEach(function (b, j) { b.classList.toggle('done', j < i); b.firstChild.style.transform = j < i ? 'scaleX(1)' : 'scaleX(0)'; });
+      v.classList.add('fade');
+      setTimeout(function () {
+        v.src = base + reel[i][0]; v.muted = true; v.playsInline = true;
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+        cap.textContent = reel[i][1];
+        if (!reduce && cap.animate) cap.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.2,.7,.2,1)' });
+        v.classList.remove('fade');
+      }, 350);
+    }
+    function progress() { var b = bars[idx]; if (b && v.duration) b.firstChild.style.transform = 'scaleX(' + Math.min(1, v.currentTime / Math.min(v.duration, 9)) + ')'; raf = requestAnimationFrame(progress); }
+    v.addEventListener('timeupdate', function () { if (v.currentTime >= 9) next(); });
+    v.addEventListener('ended', next);
+    function next() { if (box.hidden) return; show((idx + 1) % reel.length); }
+    function open() {
+      lastFocus = d.activeElement; box.hidden = false; d.body.style.overflow = 'hidden';
+      requestAnimationFrame(function () { box.classList.add('open'); });
+      show(0); cancelAnimationFrame(raf); progress(); x.focus();
+      d.querySelectorAll('video').forEach(function (o) { if (o !== v) o.pause(); });
+    }
+    function close() {
+      box.classList.remove('open'); cancelAnimationFrame(raf);
+      setTimeout(function () { box.hidden = true; v.pause(); v.removeAttribute('src'); v.load(); }, 500);
+      d.body.style.overflow = ''; if (lastFocus) lastFocus.focus();
+      var hv = d.querySelector('.hero-vid'); if (hv) { var p = hv.play(); if (p && p.catch) p.catch(function () {}); }
+    }
+    btn.addEventListener('click', open);
+    x.addEventListener('click', close);
+    box.addEventListener('click', function (e) { if (e.target === v) next(); });
+    d.addEventListener('keydown', function (e) { if (box.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') next(); if (e.key === 'Tab') { e.preventDefault(); x.focus(); } });
+  })();
+
+  /* ---------- Ambient sound: lapping water and the odd bird, made in the browser ---------- */
+  (function () {
+    var btns = [].slice.call(d.querySelectorAll('.sound')); if (!btns.length) return;
+    var AC = w.AudioContext || w.webkitAudioContext; if (!AC) { btns.forEach(function (b) { b.hidden = true; }); return; }
+    var ctx = null, master = null, on = false, birdTimer = 0;
+    function build() {
+      ctx = new AC(); master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+      // water: brown noise through a low-pass filter, gently swelling
+      var len = ctx.sampleRate * 4, buf = ctx.createBuffer(1, len, ctx.sampleRate), data = buf.getChannelData(0), last = 0;
+      for (var i = 0; i < len; i++) { var wn = Math.random() * 2 - 1; last = (last + .02 * wn) / 1.02; data[i] = last * 3.2; }
+      var src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+      var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 700;
+      var swell = ctx.createGain(); swell.gain.value = .55;
+      var lfo = ctx.createOscillator(); lfo.frequency.value = .12; var lfoG = ctx.createGain(); lfoG.gain.value = .25; lfo.connect(lfoG); lfoG.connect(swell.gain);
+      src.connect(lp); lp.connect(swell); swell.connect(master); src.start(); lfo.start();
+      // a soft low drone, like a distant santoor resonance
+      [146.8, 220].forEach(function (f, k) { var o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f; var g = ctx.createGain(); g.gain.value = k ? .012 : .02; o.connect(g); g.connect(master); o.start(); });
+    }
+    function bird() {
+      if (!on || !ctx) return;
+      var t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(), base = 2400 + Math.random() * 1400;
+      o.type = 'sine'; o.frequency.setValueAtTime(base, t);
+      for (var k = 0; k < 3; k++) { o.frequency.linearRampToValueAtTime(base * (1.25 - k * .08), t + .06 + k * .14); o.frequency.linearRampToValueAtTime(base, t + .12 + k * .14); }
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.035, t + .03); g.gain.linearRampToValueAtTime(0, t + .5);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + .55);
+      birdTimer = setTimeout(bird, 5000 + Math.random() * 9000);
+    }
+    function set(next) {
+      on = next;
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Turn ambient sound off' : 'Turn ambient sound on'); var t = b.querySelector('.sound-t'); if (t) t.textContent = on ? 'Sound on' : 'Sound off'; });
+      try {
+        if (on) { if (!ctx) build(); ctx.resume(); master.gain.cancelScheduledValues(ctx.currentTime); master.gain.linearRampToValueAtTime(.9, ctx.currentTime + 1.5); clearTimeout(birdTimer); birdTimer = setTimeout(bird, 2500); }
+        else if (ctx) { master.gain.cancelScheduledValues(ctx.currentTime); master.gain.linearRampToValueAtTime(0, ctx.currentTime + .8); clearTimeout(birdTimer); }
+      } catch (e) {}
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () { set(!on); }); });
+    d.addEventListener('visibilitychange', function () { if (ctx && on) { if (d.hidden) ctx.suspend(); else ctx.resume(); } });
+  })();
+
+  /* ---------- Newsletter (demo: shows a thank-you, sends nothing) ---------- */
+  (function () {
+    var f = d.querySelector('.news-form'); if (!f) return;
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = f.querySelector('[type=email]'), ok = f.querySelector('.consent input');
+      if (!email.value || email.validity && !email.validity.valid) { email.focus(); email.style.borderBottomColor = '#B4532A'; return; }
+      if (!ok.checked) { ok.focus(); ok.parentNode.style.color = '#B4532A'; return; }
+      f.classList.add('sent'); f.querySelector('.news-ok').hidden = false;
+    });
+  })();
+})();
